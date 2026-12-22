@@ -1,0 +1,113 @@
+name: iOS Mobile Automation Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Test suite to run (smoke | regression | full)'
+        required: false
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - regression
+          - full
+      test_env:
+        description: 'Target environment'
+        required: false
+        default: 'staging'
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+
+jobs:
+  ios-e2e:
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Install Appium XCUITest driver
+        run: npx appium driver install xcuitest
+
+      - name: Boot iOS Simulator
+        run: |
+          SIMULATOR_NAME="iPhone 15"
+          UDID=$(xcrun simctl list devices available | grep "$SIMULATOR_NAME" | head -n 1 | grep -oE '[A-F0-9-]{36}')
+          echo "SIMULATOR_UDID=$UDID" >> $GITHUB_ENV
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Retrieve or Build iOS Application (.app)
+        env:
+          IOS_APP_URL: ${{ secrets.IOS_APP_URL }}
+        run: |
+          mkdir -p apps/ios
+          if [ -n "$IOS_APP_URL" ]; then
+            echo "Downloading iOS .app archive from configured URL..."
+            curl -L -f -o apps/ios/Runner.app.zip "$IOS_APP_URL"
+            unzip -o apps/ios/Runner.app.zip -d apps/ios/
+          elif [ -d "apps/ios/Runner.app" ]; then
+            echo "Using existing apps/ios/Runner.app"
+          else
+            echo "::warning::No Runner.app found and IOS_APP_URL secret is not set. Configure IOS_APP_URL or add a Flutter iOS simulator build step."
+          fi
+
+      - name: Execute iOS Automation Tests
+        env:
+          TEST_ENV: ${{ inputs.test_env || 'staging' }}
+          IOS_DEVICE_NAME: 'iPhone 15'
+          IOS_PLATFORM_VERSION: '17.5'
+          IOS_UDID: ${{ env.SIMULATOR_UDID }}
+          IOS_APP_PATH: './apps/ios/Runner.app'
+          IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID || 'com.roacs.flutterapp' }}
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+          TEST_DUPLICATE_EMAIL: ${{ secrets.TEST_DUPLICATE_EMAIL }}
+          START_APPIUM_SERVICE: 'true'
+        run: |
+          SUITE="${{ inputs.test_suite || 'smoke' }}"
+          if [ "$SUITE" = "smoke" ]; then
+            npm run test:smoke:ios
+          elif [ "$SUITE" = "regression" ]; then
+            npm run test:regression:ios
+          else
+            npm run test:ios
+          fi
+
+      - name: Generate Allure Report
+        if: always()
+        run: npm run report:generate || true
+
+      - name: Upload Allure Results, Reports, Screenshots & Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-automation-artifacts
+          path: |
+            reports/
+            screenshots/
+            logs/
+          retention-days: 14
