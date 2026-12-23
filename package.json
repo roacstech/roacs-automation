@@ -5,6 +5,11 @@
   "main": "wdio.android.conf.js",
   "scripts": {
     "test:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js",
+    "test:full:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-full-app.test.js",
+    "test:data:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-data-driven.test.js",
+    "test:deep:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-deep-validation.test.js",
+    "test:inspection:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-inspection-deep.test.js",
+    "test:remaining:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-remaining-sections.test.js",
     "test:ios": "cross-env PLATFORM=ios npx wdio run wdio.ios.conf.js",
     "test:smoke": "cross-env PLATFORM=android TAGS=@smoke npx wdio run wdio.android.conf.js",
     "test:smoke:android": "cross-env PLATFORM=android TAGS=@smoke npx wdio run wdio.android.conf.js",
@@ -15,12 +20,14 @@
     "test:critical:android": "cross-env PLATFORM=android TAGS=@critical npx wdio run wdio.android.conf.js",
     "test:critical:ios": "cross-env PLATFORM=ios TAGS=@critical npx wdio run wdio.ios.conf.js",
     "allure:generate": "node scripts/allure-report.js generate",
+    "allure:share": "node scripts/allure-report.js share",
     "allure:open": "node scripts/allure-report.js open",
     "allure:serve": "node scripts/allure-report.js serve",
     "allure:clean": "node scripts/allure-report.js clean",
     "report:generate": "node scripts/allure-report.js generate",
     "report:open": "node scripts/allure-report.js open",
     "report:serve": "node scripts/allure-report.js serve",
+    "report:excel": "node scripts/export-excel.js",
     "appium:start": "npx appium --base-path /",
     "appium:doctor:android": "npx appium driver list --installed",
     "lint:syntax": "node scripts/validate.js"
@@ -52,6 +59,7 @@
     "appium": "^2.15.0",
     "appium-uiautomator2-driver": "^3.10.0",
     "cross-env": "^7.0.3",
+    "exceljs": "^4.4.0",
     "expect-webdriverio": "^6.0.9",
     "webdriverio": "^9.7.0"
   }

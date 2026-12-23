@@ -5,6 +5,7 @@ const { execSync } = require('child_process');
 const ROOT = process.cwd();
 const RESULTS_DIR = path.join(ROOT, 'reports', 'allure-results');
 const REPORT_DIR = path.join(ROOT, 'reports', 'allure-report');
+const SINGLE_FILE_DIR = path.join(ROOT, 'reports', 'allure-single-file');
 const REPORT_HISTORY_DIR = path.join(REPORT_DIR, 'history');
 const RESULTS_HISTORY_DIR = path.join(RESULTS_DIR, 'history');
 const CATEGORIES_SRC = path.join(ROOT, 'config', 'categories.json');
@@ -99,10 +100,26 @@ function cleanReports() {
     console.log('Cleaned Allure results, reports, and videos.');
 }
 
+function generateSingleFileReport() {
+    if (!fs.existsSync(RESULTS_DIR)) {
+        console.error(`No Allure results found at: ${RESULTS_DIR}`);
+        process.exit(1);
+    }
+    preserveHistory();
+    execSync(`${getAllureBin()} generate "${RESULTS_DIR}" --single-file --clean -o "${SINGLE_FILE_DIR}"`, {
+        stdio: 'inherit',
+        env: buildEnvWithJava(),
+    });
+    console.log(`Shareable single-file Allure report generated at: ${path.join(SINGLE_FILE_DIR, 'index.html')}`);
+}
+
 const command = process.argv[2] || 'generate';
 switch (command) {
     case 'generate':
         generateReport();
+        break;
+    case 'share':
+        generateSingleFileReport();
         break;
     case 'open':
         openReport();

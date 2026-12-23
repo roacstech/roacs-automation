@@ -1,0 +1,94 @@
+{
+  "login": {
+    "email": "",
+    "password": "",
+    "mpin": "",
+    "invalidEmail": "invalid-email-format",
+    "wrongPassword": "WrongPassword@999"
+  },
+  "registration": {
+    "companyName": "ABC QA Test Pvt Ltd",
+    "industry": "Power Plants",
+    "email": "qa.signup.test@example.com",
+    "password": "QaTest@1234",
+    "confirmPassword": "QaTest@1234",
+    "useUniqueEmail": true,
+    "duplicateEmail": "qa.existing@example.com"
+  },
+  "validationMatrix": {
+    "emailField": {
+      "valid": ["qa.valid@example.com"],
+      "invalid": [
+        { "label": "numbers_only", "value": "1234567890" },
+        { "label": "special_chars", "value": "!@#$%^&*()" },
+        { "label": "missing_at_symbol", "value": "plainaddress.com" },
+        { "label": "missing_domain", "value": "user@" },
+        { "label": "whitespace_only", "value": "     " }
+      ]
+    },
+    "textField": {
+      "valid": "ABC Safety Pvt Ltd",
+      "invalid": [
+        { "label": "numbers_in_text_field", "value": "1234567890" },
+        { "label": "special_chars_in_text_field", "value": "!@#$%^&*()_+=<>?/" },
+        { "label": "script_injection_in_text_field", "value": "<script>alert(1)</script>" },
+        { "label": "whitespace_only", "value": "     " }
+      ]
+    },
+    "numberField": {
+      "valid": "9876543210",
+      "invalid": [
+        { "label": "text_in_number_field", "value": "abcdefXYZ" },
+        { "label": "special_chars_in_number_field", "value": "!@#$%^&*()" },
+        { "label": "alphanumeric_in_number_field", "value": "123abc456!" },
+        { "label": "negative_number", "value": "-9999" },
+        { "label": "too_short_number", "value": "12" }
+      ]
+    },
+    "passwordField": {
+      "valid": "QaTest@1234",
+      "invalid": [
+        { "label": "missing_special_char", "value": "QaTest1234" },
+        { "label": "missing_number", "value": "QaTest@abcd" },
+        { "label": "too_short", "value": "Qa@1" },
+        { "label": "whitespace_only", "value": "        " }
+      ]
+    }
+  },
+  "dashboard": {
+    "aiInsights": {
+      "filterDays": ["7 Days", "90 Days", "30 Days"]
+    },
+    "reports": {
+      "subTabs": ["Findings", "CAPA", "Inspections"],
+      "filterDays": "30 Days"
+    },
+    "operations": {
+      "equipments": {
+        "searchQuery": "Helmet",
+        "newItemName": "QA Safety Helmet",
+        "newItemCode": "EQ-QA-001"
+      },
+      "employeeDirectory": {
+        "searchQuery": "ABC",
+        "newEmployeeName": "QA Inspector",
+        "newEmployeeEmail": "qa.inspector@example.com"
+      },
+      "branchesAndPlants": {
+        "searchQuery": "Main",
+        "newBranchName": "QA Test Plant",
+        "newBranchLocation": "Chennai"
+      }
+    },
+    "profile": {
+      "updatedName": "QA Updated Company",
+      "updatedPhone": "+919876543210"
+    },
+    "inspection": {
+      "checklistTitle": "QA PPE Safety Checklist",
+      "checklistDescription": "Automated QA verification of PPE availability, condition, and usage across site operations.",
+      "editedChecklistTitle": "QA PPE Safety Checklist - Edited",
+      "librarySearchQuery": "PPE"
+    }
+  }
+}
