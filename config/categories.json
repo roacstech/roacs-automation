@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Application Defects",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(Expected|expect|toBe|toContain|toEqual|AssertionError).*"
+  },
+  {
+    "name": "Timeout Failures",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(timed out|timeout|was not displayed within|was not enabled within|did not disappear within).*"
+  },
+  {
+    "name": "Connection & Session Failures",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(ECONNREFUSED|not in the list of connected devices|session not created|socket hang up|WebDriverError).*"
+  },
+  {
+    "name": "Environment Failures",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(ANDROID_HOME|ANDROID_SDK_ROOT|SecurityException|does not exist or is not accessible|ENOENT).*"
+  },
+  {
+    "name": "Automation Script Defects",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(TypeError|ReferenceError|SyntaxError|Cannot read properties).*"
+  }
+]

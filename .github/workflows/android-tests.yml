@@ -96,9 +96,17 @@ jobs:
               npm run test:android
             fi
 
-      - name: Generate Allure Report
+      - name: Restore Allure History Cache
+        uses: actions/cache@v4
+        with:
+          path: reports/allure-report/history
+          key: allure-history-android-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            allure-history-android-${{ github.ref_name }}-
+
+      - name: Generate Allure Report (with History)
         if: always()
-        run: npm run report:generate || true
+        run: npm run allure:generate || true
 
       - name: Upload Allure Results, Reports, Screenshots & Logs
         if: always()

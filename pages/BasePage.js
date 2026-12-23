@@ -2,6 +2,7 @@ const CommonActions = require('../utils/CommonActions');
 const WaitUtils = require('../utils/WaitUtils');
 const PlatformUtils = require('../utils/PlatformUtils');
 const ScreenshotUtils = require('../utils/ScreenshotUtils');
+const AllureHelper = require('../helpers/allure.helper');
 
 /**
  * Base Page Object providing common Appium + Flutter interaction primitives.
@@ -124,6 +125,15 @@ class BasePage {
      */
     async takeScreenshot(label) {
         return ScreenshotUtils.captureScreenshot(label);
+    }
+
+    /**
+     * Executes a page action inside a tracked Allure step.
+     * @param {string} title
+     * @param {Function} fn
+     */
+    async step(title, fn) {
+        return AllureHelper.step(title, fn);
     }
 }
 

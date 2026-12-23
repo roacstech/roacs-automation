@@ -303,17 +303,27 @@ npx wdio run wdio.android.conf.js --spec tests/specs/login.test.js
 
 ---
 
-## 15. How to Generate Reports
+## 15. How to Generate Reports (Allure Reporting Framework)
+
+The framework includes a full Allure reporting pipeline with:
+- **Step-by-step execution tracking** (`helpers/allure.helper.js`)
+- **Automatic failure screenshots, MP4 video recordings (`helpers/video.helper.js`), stack traces, and sanitized execution logs**
+- **Automatic failure categorization** (`config/categories.json`: Application Defects, Timeout Failures, Connection & Session Failures, Environment Failures, Automation Script Defects)
+- **Historical trend preservation** (`scripts/allure-report.js` copies `reports/allure-report/history` into `reports/allure-results/history` before each generation)
+- **Environment & Executor metadata** (`environment.properties` & `executor.json` generated automatically)
 
 ```bash
-# Generate static HTML Allure report in reports/allure-report
-npm run report:generate
+# Generate static HTML Allure report (preserves history trends automatically)
+npm run allure:generate
 
 # Open the generated Allure report in your browser
-npm run report:open
+npm run allure:open
 
-# Or generate & serve directly from results
-npm run report:serve
+# Serve results directly
+npm run allure:serve
+
+# Clean old Allure results, reports, and videos
+npm run allure:clean
 ```
 
 ---
@@ -348,5 +358,6 @@ Configure the following **GitHub Repository Secrets**:
 3. Update `config/locators.js` to match the new app's `Semantics` identifiers.
 4. Add or update Page Objects in `pages/` and Specs in `tests/specs/`.
 5. Run `npm run lint:syntax` and `npm run test:smoke:android`.
-#   r o a c s - a u t o m a t i o n  
+#   r o a c s - a u t o m a t i o n 
+ 
  

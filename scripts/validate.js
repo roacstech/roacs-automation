@@ -3,7 +3,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = process.cwd();
-const TARGET_DIRS = ['config', 'pages', 'tests', 'utils', 'scripts'];
+const TARGET_DIRS = ['config', 'helpers', 'pages', 'tests', 'utils', 'scripts'];
 const ROOT_FILES = ['wdio.android.conf.js', 'wdio.ios.conf.js'];
 
 function collectJsFiles(dir) {
