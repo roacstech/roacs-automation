@@ -67,7 +67,7 @@ const Locators = {
         },
         menu: {
             mining: '~Mining',
-            equipments: '~Equipments',
+            equipments: '~Equipment',
             employeeDirectory: '~Employee Directory',
             branchesAndPlants: '~Branches & Plants',
             mpin: '~MPIN',

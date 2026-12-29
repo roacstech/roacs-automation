@@ -10,6 +10,7 @@
     "test:deep:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-deep-validation.test.js",
     "test:inspection:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-inspection-deep.test.js",
     "test:remaining:android": "cross-env PLATFORM=android npx wdio run wdio.android.conf.js --spec tests/specs/neo-remaining-sections.test.js",
+    "test:e2e:android": "cross-env PLATFORM=android VIDEO_RECORDING=false npx wdio run wdio.android.conf.js --spec tests/specs/neo-e2e-complete.test.js",
     "test:ios": "cross-env PLATFORM=ios npx wdio run wdio.ios.conf.js",
     "test:smoke": "cross-env PLATFORM=android TAGS=@smoke npx wdio run wdio.android.conf.js",
     "test:smoke:android": "cross-env PLATFORM=android TAGS=@smoke npx wdio run wdio.android.conf.js",
